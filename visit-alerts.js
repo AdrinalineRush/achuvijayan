@@ -15,7 +15,7 @@
     summary.textContent='Traffic privacy';
     el.append(summary);
     const para=document.createElement('p');
-    para.textContent='This site counts page views and first visits per tab. Cloudflare estimates country and city from the connection. A private Telegram alert can include the page, visit time and approximate location. The reporting system does not retain IP addresses or identify you. Browser privacy signals are respected.';
+    para.textContent='This site counts page views and first visits per tab. Cloudflare estimates country and city from the connection. A private Telegram alert can include the page, visit time, approximate location and broad browser or device categories. The reporting system does not retain IP addresses or full browser identifiers, and does not identify you. Browser privacy signals are respected.';
     el.append(para);
     const label=document.createElement('label'), checkbox=document.createElement('input');
     checkbox.type='checkbox';checkbox.checked=disabled();
