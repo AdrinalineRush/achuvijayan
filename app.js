@@ -214,6 +214,9 @@
   };
   const optimizedPoster = src => responsiveImages[src]?.variants.at(-1)?.src || src;
 
+  // Keep a company association separate from personal credits and role filters.
+  const filmByline = film => film.roles.join(' · ') || film.production || '';
+
   // Titles without artwork (shorts, music videos) get a clapperboard slate in place of a poster.
   const slate = (f, cls = '') => `<span class="slate ${cls}" role="img" aria-label="${esc(f.title)}, ${esc(f.badge || 'film')}, ${esc(f.year)}">
       <span class="slate-bar" aria-hidden="true"></span>
@@ -268,7 +271,7 @@
     if ($('#reel-prev')) $('#reel-prev').disabled = i === 0;
     if ($('#reel-next')) $('#reel-next').disabled = i === chrono.length - 1;
     title.textContent = f.title;
-    meta.textContent = [f.roles.join(' · '), f.language].filter(Boolean).join(' — ');
+    meta.textContent = [filmByline(f), f.language].filter(Boolean).join(' — ');
     desc.textContent = f.description || '';
     if (motion) gsap.fromTo([title, meta, desc], {y: 6, autoAlpha: .65}, {y: 0, autoAlpha: 1, duration: .32, ease: MOTION.ease, stagger: .025, overwrite: true});
   }
@@ -313,7 +316,7 @@
   if (list) list.innerHTML = films.map(f => `<button class="archive-row" type="button" data-film="${f.id}" data-roles="${esc(f.roles.join(' '))}" aria-pressed="false">
       <span class="year mono">${esc(f.year)}</span>
       <span class="title-wrap"><span class="title">${esc(f.title)}</span>${f.languageVersions ? `<span class="title-variants">${esc(f.languageVersions)}</span>` : ''}</span>
-      <span class="roles mono">${esc(f.roles.join(' · '))}</span>
+      <span class="roles mono">${esc(filmByline(f))}</span>
       <span class="arrow" aria-hidden="true">↗</span>
     </button>`).join('');
   const rows = $$('.archive-row');
@@ -327,7 +330,7 @@
     const [w, h] = posterSize(f.poster);
     art.innerHTML = f.poster ? `<img ${imageAttrs(f.poster, '(max-width: 760px) 92vw, 32vw')} alt="${esc(f.title)} poster" width="${w}" height="${h}" loading="lazy" decoding="async">` : slate(f);
     const media = art.firstElementChild;
-    $('.archive-preview-meta', preview).textContent = `${f.year} / ${f.roles.join(' · ')}`;
+    $('.archive-preview-meta', preview).textContent = `${f.year} / ${filmByline(f)}`;
     $('h3', preview).textContent = f.title;
     $('.archive-preview-note', preview).textContent = f.versionEditing || '';
     $('.archive-preview-languages', preview).textContent = f.languageVersions || '';

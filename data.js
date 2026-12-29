@@ -76,7 +76,7 @@ const FEATURE_FILMS = [
     id: "aattam",
     title: "Aattam (The Play)",
     year: "2024",
-    roles: ["Co-Producer"],
+    roles: [],
     language: "Malayalam",
     badge: "3× National Film Award Winner",
     highlight: true,
@@ -85,7 +85,7 @@ const FEATURE_FILMS = [
     director: "Anand Ekarshi",
     production: "Joy Movie Productions",
     cast: "Zarin Shihab, Vinay Forrt, Kalabhavan Shajohn",
-    description: "Chamber drama masterpiece co-produced under Joy Movie Productions as Designated Partner. Swept the 70th National Film Awards with 3 wins including the coveted Best Feature Film of India."
+    description: "Joy Movie Productions produced Aattam while I was one of the company’s two designated partners. The film won three National Film Awards, including Best Feature Film."
   },
   {
     id: "charles-enterprises",
@@ -306,8 +306,8 @@ const MILESTONES = [
   },
   {
     stat: "3×",
-    suffix: "National Awards",
-    label: "Aattam (2024)",
+    suffix: "National Awards for Aattam",
+    label: "Joy Movie Productions (2024)",
     detail: "Best Feature Film of India, Best Screenplay, Best Editing at the 70th National Film Awards."
   },
   {

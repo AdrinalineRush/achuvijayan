@@ -3,10 +3,18 @@
     const site = document.body.dataset.filmSite;
     const theme = document.querySelector('#appearance');
     if (theme) {
+        const root = document.documentElement;
+        const labelTheme = () => {
+            const label = root.dataset.theme === 'light' ? 'Switch to night theme' : 'Switch to day theme';
+            theme.title = label;
+            theme.setAttribute('aria-label', label);
+            if (!theme.classList.contains('theme-toggle')) theme.textContent = label;
+        };
+        labelTheme();
         theme.hidden = false;
         theme.onclick = () => {
-            const root = document.documentElement;
             root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+            labelTheme();
             try { localStorage.setItem('achu-theme', root.dataset.theme); } catch {}
         };
     }
