@@ -185,6 +185,22 @@ for (const [width, height, size, sourceSize] of [[1440, 900, 128, 418], [390, 84
       {x: width - 28 - size / 2, y: 7300}
     ]
   };
+  // The full-width homepage starts with the emblem beside Selected films.
+  const chapters = {
+    width, height, size, compact: g.compact, dockX: g.dockX, dockY: g.dockY, dockSize: g.dockSize,
+    nodes: [{x: g.nodes[0].x, y: height * 1.33}, ...g.nodes.slice(1)]
+  };
+  for (const scroll of [0, height / 2, height]) {
+    const heading = flight(scroll, limit, chapters);
+    assert.equal(heading.phase, 'chapter');
+    assert.equal(heading.active, 0);
+    assert.equal(heading.y, chapters.nodes[0].y - scroll);
+    assert.equal(heading.reveal, 1);
+    assert.equal(heading.scale, 1);
+  }
+  assert.equal(flight(4000, limit, chapters).active, 1);
+  assert.equal(flight(limit, limit, chapters).phase, 'footer');
+
   const top = flight(0, limit, g), bottom = flight(limit, limit, g);
   assert.equal(top.x, g.sourceX); assert.equal(top.y, g.sourceY);
   assert.equal(top.scale, sourceSize / size);

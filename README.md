@@ -71,22 +71,18 @@ reduced-transparency and no-backdrop-filter fallbacks. Large media cards use
 translucent gradients; backdrop blur is reserved for overlays. `MOTION` in
 `app.js` coordinates reveal and dialog timing. Mobile cards reveal individually
 as they enter view, and the footer retains the visitor's reduced-motion control.
-Entrances and the 300+ counter replay when their content leaves and re-enters
-the viewport from either direction. Offscreen animations finish rather than
-rewinding visible content. The hero replays on return; the loading sequence
-still runs only once per session. Scroll-scrubbed sequences follow scroll as before.
+Section entrances and the 300+ counter replay on re-entry. The homepage intro
+plays once per load and the loading sequence runs once per session.
 
-The floating emblem starts in the portrait, while the small header logo stays
-in place. The hero holds for a scroll-controlled reveal: a soft, contour-aware
-matte releases the photograph into the original logo. A and V lift and tilt in
-depth, then assemble while a directional material sweep resolves their photo
-surfaces into brushed titanium, graphite edges and a lacquered lime inlay. The GPU photograph
-matches the original crop, grayscale, brightness and contrast. The finished mark
-holds at portrait scale for a full scroll-controlled 360° turn before launch.
-The material reveal finishes before the turn, with a short pause to read the assembled mark.
-The turn settles before departure.
-Every contour comes directly from `assets/icons/logo.svg`; the geometry is not
-redrawn. The source's original corner brackets reappear late in the assembly.
+The opening uses a full-colour, responsive portrait. The three achu-on-set
+WebP files in assets/images sit outside the generated poster manifest.
+The Full frame link opens the uncropped 2560px image in a native dialog
+and works as a direct image link without JavaScript. Keep the subject clear
+of the title in both the wide and stacked layouts.
+
+The opening scrolls normally. The travelling emblem starts beside Selected
+films, independently of the portrait. Its contours come from assets/icons/logo.svg.
+The legacy portrait reveal remains available in the separate logo review tool.
 
 `logoFlightPose` blends measured heading positions into bounded, gently curved
 journeys, with short departure and approach windows even across long sections.
@@ -96,8 +92,8 @@ spring limits heading movement to 14px horizontally and 10.5px vertically,
 with more freedom during travel (36px / 27px). Tilt responds to the displayed
 logo size independently of the larger magnetic field, so small mouse movements
 are clearly visible. The pointer also moves studio reflections and key/rim lights.
-The photograph stays anchored during its dissolve. Moving the cursor away returns
-the logo to its measured heading or footer socket; touch layouts omit attraction.
+Moving the cursor away returns the logo to its measured heading or footer socket.
+Touch layouts omit attraction.
 A small idle drift runs only during travel.
 The footer settles up to 96px before the scroll limit, when its socket is visible.
 The mark shrinks during departure to 80% of its docking size (84% on phones),
@@ -108,27 +104,22 @@ scrub backward with reverse scrolling, ease to rest at each socket and retain
 their cumulative angle so docking never causes a reverse spin.
 Commercial and music titles integrate the mark on their right; other titles
 reserve space on their left or above. There are no decorative docking rings.
-The path and reveal reverse with scroll; the pointer and idle motion remain live.
-The pinned hero and film archive are accounted for when measuring headings;
-stable pin spacers define the path and live socket rectangles align each hold.
+The path reverses with scroll, while pointer and idle motion remain live.
+Measurements account for the pinned film archive. Stable pin spacers define
+the path and live socket rectangles align each hold.
 ResizeObserver and ScrollTrigger refresh events remeasure after layout changes.
 
 The self-hosted Three.js scene uses rounded, smoothly shaded bevels, a perspective camera and
 eight studio panels, including a dark reflection flag, with strip reflections,
 soft lighting changes on arrival and dedicated finishes for both themes. It
-renders at up to 60 fps with a larger buffer for the portrait reveal and a small
-buffer during travel. Buffer changes happen immediately before drawing so they
-cannot introduce a cleared frame. Rendering pauses in hidden tabs and behind dialogs; the
-logo continues turning in place at heading and footer docks, easing up to one
+renders at up to 60 fps. Rendering pauses in hidden tabs and behind dialogs.
+The logo turns in place at heading and footer docks, easing up to one
 revolution every 15 seconds. Nearby mouse interaction slows the turn for inspection.
-Its angle carries into the next scroll journey
-without a reset; returning to the portrait gently restores its aligned face.
-Desktop heading marks are 96–128px;
-phones use 72px and omit pointer attraction. The module loads only when motion
-is enabled. Shaders compile before the first GPU handoff to avoid a hitch during
-assembly. An unavailable or lost GPU shows the original vector and a simpler
-photo dissolve. Reduced motion retains the photograph and static endpoint logos
-without pinning the hero or loading the 3D module.
+Its angle carries into the next scroll journey without a reset.
+Desktop heading marks are 96–128px. Phones use 72px and omit pointer attraction.
+The module loads only when motion is enabled. If WebGL is unavailable the
+original vector takes its place. Reduced motion keeps the photograph and
+static endpoint logos without loading the 3D module.
 
 Clicking the assembled emblem plays a 1.8-second full 3D turn with a small lift
 and moving reflection. Enter and Space use the native button with its visible

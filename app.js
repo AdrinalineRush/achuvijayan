@@ -75,9 +75,9 @@
     const momentum = Math.max(-16, Math.min(16, velocity * .5));
     const base = {rotationX: 0, rotationY: 0, rotationZ: 0, scrollTurn: 360, energy: Math.min(1, Math.abs(velocity) / 35),
       phase: 'chapter', reveal: 1, active: -1, attraction: 0, freedom: 0, opacity: 1, photoOpacity: 0, docked: true};
-    const launchEnd = g.heroEnd || g.height * 1.35;
-    const heroScale = g.sourceSize / g.size;
-    if (s <= launchEnd) {
+    const launchEnd = g.heroEnd ?? 0;
+    const heroScale = (g.sourceSize || g.size) / g.size;
+    if (launchEnd && s <= launchEnd) {
       const p = clamp(s / launchEnd);
       // Give the finished face a quiet beat before the studio revolution.
       const reveal = settle((p - .06) / .48);
@@ -98,6 +98,8 @@
     })).filter(node => node.enter < dockEnter - 1);
     nodes.forEach((node, index) => { node.turn = (index + 2) * 360; });
     nodes.push({x: g.dockX, y: g.dockY, enter: dockEnter, leave: limit, index: -1, turn: (nodes.length + 2) * 360, stopScale: g.dockSize / g.size});
+    // Without a pinned opening the mark starts at the first chapter heading.
+    if (!launchEnd) nodes[0].enter = 0;
     nodes.forEach((node, index) => {
       const next = nodes[index + 1];
       node.leave = Math.max(node.enter, next ? Math.min(node.leave, next.enter - g.height * .12) : node.leave);
@@ -804,6 +806,27 @@
     tick();
     setInterval(tick, 20000);
   }
+  // Keep a direct image link for visitors without native dialogs or JavaScript.
+  const portrait = $('#portrait');
+  const expand = $('.hero-expand');
+  if (portrait?.showModal && expand) {
+    expand.setAttribute('aria-haspopup', 'dialog');
+    expand.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!$('img', portrait)) {
+        const still = new Image();
+        still.src = expand.href;
+        still.alt = $('.hero-still img').alt;
+        portrait.append(still);
+      }
+      portrait.showModal();
+      lock(true);
+    });
+    portrait.addEventListener('click', event => { if (event.target === portrait) portrait.close(); });
+    portrait.addEventListener('close', () => lock(false));
+  }
+
   // The viewfinder timecode runs while the opening frame is on screen.
   const frameTc = $('#frame-tc');
   if (frameTc && finePointer && !reducedMotion && 'IntersectionObserver' in window) {
@@ -816,8 +839,8 @@
     };
     new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
-      if (e.isIntersecting) raf = requestAnimationFrame(run);
-    }).observe($('.hero'));
+      if (e.isIntersecting && frameTc.offsetWidth) raf = requestAnimationFrame(run);
+    }).observe(frameTc);
   }
 
   let hideCursor = () => {};
@@ -923,47 +946,29 @@
     });
 
     const mm = gsap.matchMedia();
-    const heroHold = sculptedSignature ? ScrollTrigger.create({
-      trigger: '.hero', start: 'top top', end: () => `+=${innerHeight * (narrow.matches ? 1.05 : 1.3)}`,
-      pin: true, pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 10
-    }) : null;
 
-    /* --- Opening: the name rises and the portrait settles before its scroll reveal. --- */
-    const card = $('.hero-card');
-    const cardInner = $('.hero-card-inner');
-    const heroImg = $('.hero-card img');
-    const heroSplit = SplitText.create('.hero-line', {type: 'chars', charsClass: 'split-char', mask: 'chars'});
+    const heroImg = $('.hero-still img');
 
     let heroEntrance;
     function heroIntro() {
       // Finish any previous entrance before capturing its natural end values.
       if (heroEntrance) heroEntrance.progress(1).kill();
       heroEntrance = gsap.timeline()
-        .from(heroSplit.chars, {yPercent: 105, duration: 1.2, ease: 'power4.out', stagger: .025}, 0)
-        .from(cardInner, {autoAlpha: 0, rotation: -4, y: 32, scale: .96, duration: 1.4, ease: MOTION.ease}, .12)
-        .from('.frame-ui > *', {autoAlpha: 0, duration: .6, stagger: .04}, .65)
-        .from(['.hero-meta > *', '.hero-foot > *'], {autoAlpha: 0, y: 12, duration: .85, ease: MOTION.ease, stagger: .045}, .4);
+        .from('.hero-line', {yPercent: 20, autoAlpha: 0, duration: .95, ease: 'power4.out', stagger: .085}, .08)
+        .from(heroImg, {autoAlpha: 0, duration: 1.15, ease: MOTION.ease}, 0)
+        .from(['.hero-meta', '.hero-tagline', '.hero-actions', '.hero-controls'], {autoAlpha: 0, y: 10, duration: .8, ease: MOTION.ease, stagger: .065}, .32);
       return heroEntrance;
     }
     ScrollTrigger.create({trigger: '.hero', start: 'top bottom', end: 'bottom top',
-      onLeave: () => heroEntrance?.progress(1), onEnterBack: () => heroIntro()});
-
-    // A gentle depth on the way out: the card lifts and straightens a little, the name lags behind.
-    // The photo itself is never scaled.
-    if (!sculptedSignature) mm.add('(min-width: 761px) and (pointer: fine)', () => {
-      gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6, invalidateOnRefresh: true}})
-        .to('.hero-name', {yPercent: 10}, 0)
-        .to(card, {y: () => -innerHeight * .065, rotation: 2}, 0);
-    });
+      onLeave: () => heroEntrance?.progress(1)});
 
     /* --- The emblem visits each heading, then signs off at the footer. --- */
     function initLogoFlight() {
       if (!sculptedSignature) return;
       const flight = $('.signature-flight');
       const visual = $('.signature-visual');
-      const source = $('.hero-card');
       const dock = $('.logo-dock');
-      if (!dock || !source) return;
+      if (!dock) return;
       const anchors = $$('.logo-anchor');
       mm.add({compact: '(max-width: 760px)', wide: '(min-width: 761px)', fine: '(hover: hover) and (pointer: fine)'}, context => {
         const compact = context.conditions.compact;
@@ -975,9 +980,7 @@
         const setScaleX = gsap.quickSetter(visual, 'scaleX');
         const setScaleY = gsap.quickSetter(visual, 'scaleY');
         const setOpacity = gsap.quickSetter(visual, 'opacity');
-        const setFallbackOpacity = gsap.quickSetter($('.signature-fallback'), 'opacity');
         const setFallbackTurn = gsap.quickSetter($('.signature-fallback'), 'rotationY', 'deg');
-        const setSourceOpacity = gsap.quickSetter(source, 'opacity');
         const mark = $('.signature-mark');
         // A custom property restyles the element's subtree even when rewritten with the same
         // value, so only touch it when the value has actually changed.
@@ -999,11 +1002,13 @@
           const pose = logoFlightPose(lenis.scroll, lenis.limit, geometry, lenis.velocity || 0);
           // During a hold, use the actual socket. Pins can settle a fraction of
           // a frame after a refresh; this also removes fractional-pixel drift.
-          const socket = pose.phase === 'reveal' ? source : pose.phase === 'footer' ? dock : anchors[pose.active];
+          const socket = pose.phase === 'footer' ? dock : anchors[pose.active];
           if (socket) {
             const rect = socket.getBoundingClientRect();
             pose.x = rect.left + rect.width / 2;
             pose.y = rect.top + rect.height / 2;
+            // The first heading starts below the fold. Pause the GPU's idle turn there.
+            if (rect.top > innerHeight + rect.height || rect.bottom < -rect.height) pose.opacity = 0;
           }
           // A local magnetic field draws the finished sculpture toward a
           // nearby cursor. The underlying scroll path stays anchored, so the
@@ -1027,17 +1032,13 @@
           setVar('--pointer-presence', response.magnet.toFixed(3));
           setVar('--light-x', `${50 + response.tiltX * 22}%`);
           setVar('--light-y', `${50 + response.tiltY * 22}%`);
-          const interactive = pose.opacity > .9 && pose.reveal > .9 && pose.phase !== 'transit';
+          const interactive = y > 0 && y < innerHeight && pose.opacity > .9 && pose.reveal > .9 && pose.phase !== 'transit';
           mark.tabIndex = interactive ? 0 : -1;
           mark.style.pointerEvents = interactive ? 'auto' : 'none';
           if (mark.getAttribute('aria-hidden') !== String(!interactive)) mark.setAttribute('aria-hidden', String(!interactive));
           logoPose = pose;
           logoSculpture?.setPose(logoPose);
-          // With no GPU the photograph dissolves into the original vector.
-          const gpuReady = logoSculpture?.ready;
-          setSourceOpacity(gpuReady ? pose.photoOpacity : (pose.phase === 'reveal' ? 1 - pose.reveal : 0));
-          setFallbackOpacity(gpuReady || pose.phase !== 'reveal' ? 1 : pose.reveal);
-          if (!gpuReady) setFallbackTurn(pose.scrollTurn + pose.rotationY);
+          if (!logoSculpture?.ready) setFallbackTurn(pose.scrollTurn + pose.rotationY);
           if (activeIndex !== pose.active) {
             activeIndex = pose.active;
             anchors.forEach((anchor, index) => anchor.parentElement.classList.toggle('is-logo-active', index === activeIndex));
@@ -1045,16 +1046,10 @@
         };
         const measure = () => {
           geometryFrame = 0;
-          const sourceRect = source.getBoundingClientRect();
-          const heroRect = $('.hero').getBoundingClientRect();
           const dockRect = dock.getBoundingClientRect();
           const pins = ScrollTrigger.getAll().filter(trigger => trigger.vars.pin);
           geometry = {
             compact, width: root.clientWidth, height: innerHeight, size: parseFloat(getComputedStyle(visual).width),
-            heroEnd: heroHold?.end || innerHeight * 1.4,
-            sourceX: sourceRect.left + sourceRect.width / 2,
-            sourceY: sourceRect.top - heroRect.top + sourceRect.height / 2,
-            sourceSize: sourceRect.width,
             dockX: dockRect.left + dockRect.width / 2,
             dockY: dockRect.top + scrollY + dockRect.height / 2,
             dockSize: dockRect.width,
@@ -1118,7 +1113,6 @@
           document.removeEventListener('portfolio:overlay', repaint);
           anchors.forEach(anchor => anchor.parentElement.classList.remove('is-logo-active'));
           gsap.set(visual, {clearProps: 'transform,opacity'});
-          gsap.set(source, {clearProps: 'opacity'});
           root.classList.remove('logo-flight-active');
           flight.classList.remove('is-ready');
         };
@@ -1268,7 +1262,7 @@
     lenis.on('scroll', ({scroll, limit}) => {
       hudTc.textContent = timecode(Math.max(0, Math.round(scroll / 2)));
       hud.style.setProperty('--p', limit ? scroll / limit : 0);
-      hud.classList.add('is-scrubbing');
+      hud.classList.toggle('is-scrubbing', scroll > innerHeight * .5);
       clearTimeout(hudIdle);
       hudIdle = setTimeout(() => hud.classList.remove('is-scrubbing'), 1100);
     });
@@ -1310,7 +1304,7 @@
         gsap.to(cursor, {scale: 1, autoAlpha: 1, duration: .5, ease: 'expo.out', overwrite: 'auto'});
       });
       // Move the arrow inside its stable hit area, so the button never escapes the pointer.
-      $$('.contact-orb, .scroll-cue').forEach(button => {
+      $$('.contact-orb').forEach(button => {
         const el = $('span', button);
         if (!el) return;
         const mx = gsap.quickTo(el, 'x', {duration: .5, ease: MOTION.ease});
@@ -1322,14 +1316,6 @@
         });
         button.addEventListener('pointerleave', () => { mx(0); my(0); });
       });
-      const light = $('.hero-atmosphere i');
-      const lightX = gsap.quickTo(light, 'x', {duration: 1.8, ease: MOTION.ease});
-      const lightY = gsap.quickTo(light, 'y', {duration: 1.8, ease: MOTION.ease});
-      $('.hero').addEventListener('pointermove', e => {
-        lightX((e.clientX / innerWidth - .5) * 40);
-        lightY((e.clientY / innerHeight - .5) * 30);
-      }, {passive: true});
-      $('.hero').addEventListener('pointerleave', () => { lightX(0); lightY(0); });
     }
 
     /* --- Ordering, late layout, and the opening --- */
@@ -1383,7 +1369,7 @@
         .to('.loader-panel--top', {yPercent: -100, duration: .65, ease: 'expo.inOut'}, '-=.05')
         .to('.loader-panel--bottom', {yPercent: 100, duration: .65, ease: 'expo.inOut'}, '<')
         .add(heroIntro(), '<.2')
-        .call(() => { if (!dialog?.open && !vbox?.open) lenis.start(); }, null, .7);
+        .call(() => { if (!root.classList.contains('is-locked')) lenis.start(); }, null, .7);
     })();
   }
 })();

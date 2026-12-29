@@ -30,15 +30,13 @@ document.documentElement.className='js';
 try{if(localStorage.getItem('achu-theme')==='light')document.documentElement.dataset.theme='light';}catch{}
 document.querySelector('meta[name="theme-color"]').content=document.documentElement.dataset.theme==='light'?'#e9e5dc':'#0b0b0a';
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261230-producers">
+<link rel="preload" as="font" href="/assets/fonts/inter-tight.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261230-cinema">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://www.achuvijayan.com/#achu","name":"Achu Vijayan","url":"https://www.achuvijayan.com/","image":"https://www.achuvijayan.com/assets/images/achu-vijayan.jpg","jobTitle":"Filmmaker and Editor","sameAs":["https://www.imdb.com/name/nm6800145/","https://www.instagram.com/achuvijayan/"]}</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/visit-alerts.js"></script>
 </head>
-<body>
+<body class="portfolio">
 <a class="skip" href="#selected">Skip to work</a>
 
 <div class="loader" aria-hidden="true">
@@ -89,28 +87,32 @@ document.querySelector('meta[name="theme-color"]').content=document.documentElem
 </div>
 
 <main>
-  <section id="home" class="hero" data-reel="Opening">
-    <div class="hero-atmosphere" aria-hidden="true"><i></i><i></i></div>
-    <div class="hero-meta mono"><span>Independent filmmaker &amp; editor</span><span>Kerala, India / 2026</span></div>
-    <div class="hero-body">
-      <h1 class="hero-name"><span class="hero-line title-accent">Achu</span> <span class="hero-line">Vijayan<span class="period">.</span></span></h1>
-      <figure class="hero-card">
-        <div class="hero-card-inner">
-          <img srcset="assets/images/optimized/achu-vijayan-76ace22a11-320.webp 320w, assets/images/optimized/achu-vijayan-76ace22a11-640.webp 640w, assets/images/optimized/achu-vijayan-76ace22a11-760.webp 760w" sizes="(max-width: 760px) 58vw, 540px" decoding="async" src="assets/images/achu-vijayan.jpg" alt="Achu Vijayan, filmmaker and editor" width="760" height="950" fetchpriority="high">
-          <div class="frame-ui" aria-hidden="true">
-            <i class="frame-border"></i>
-            <span class="frame-rec mono"><b></b>Rec</span>
-            <span class="frame-tc mono" id="frame-tc">00:00:00:00</span>
-            <span class="frame-label mono">The person behind the frame</span>
-          </div>
-        </div>
-      </figure>
+  <section id="home" class="hero" data-reel="Opening" aria-labelledby="hero-title">
+    <div class="hero-still">
+      <img src="assets/images/achu-on-set-1680.webp"
+        srcset="assets/images/achu-on-set-960.webp 960w, assets/images/achu-on-set-1680.webp 1680w, assets/images/achu-on-set-2560.webp 2560w"
+        sizes="(max-aspect-ratio: 1/1) 104svh, (min-aspect-ratio: 2/1) 79vw, 166svh"
+        width="1680" height="945" fetchpriority="high" alt="Achu Vijayan in a cinematic portrait with a camera and film crew">
     </div>
-    <div class="hero-foot">
-      <div class="hero-intro"><p class="hero-tagline">Stories that stay.<br>Frames that <em>feel.</em></p><div class="hero-actions"><a class="pill pill-primary" href="#selected">Explore the films <span aria-hidden="true">↘</span></a><a class="text-link" href="/film-partnerships/">Film partnerships ↗</a></div></div>
-      <a href="#selected" class="scroll-cue" aria-label="Explore selected films"><span aria-hidden="true">↓</span></a>
-      <p class="hero-note">Direction. Editing. Imagination.<br>From the first idea to the final cut.</p>
+    <div class="hero-copy">
+      <p class="hero-meta mono">Independent filmmaker &amp; editor</p>
+      <h1 class="hero-name" id="hero-title"><span class="hero-line title-accent">Achu</span> <span class="hero-line">Vijayan<span class="title-accent">.</span></span></h1>
+      <p class="hero-tagline">Stories that stay. <em>Frames that feel.</em></p>
+      <div class="hero-actions">
+        <a class="pill pill-primary" href="#selected">Explore the films <span aria-hidden="true">↘</span></a>
+        <a class="text-link" href="/film-partnerships/">Film partnerships <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
+    <div class="hero-controls mono">
+      <span class="hero-time" aria-hidden="true"><span id="frame-tc">00:00:00:00</span></span>
+      <a class="hero-expand" href="assets/images/achu-on-set-2560.webp" aria-label="View full portrait" title="View full portrait">
+        <span>Full frame</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+      </a>
+    </div>
+    <dialog id="portrait" class="portrait" aria-label="Full portrait of Achu Vijayan">
+      <form method="dialog"><button aria-label="Close portrait" autofocus>×</button></form>
+    </dialog>
   </section>
 
   <section class="section selected" id="selected" tabindex="-1" data-reel="Selected films" aria-labelledby="selected-title">
@@ -347,6 +349,6 @@ document.querySelector('meta[name="theme-color"]').content=document.documentElem
 <script src="vendor/lenis.min.js?v=1.3.26"></script>
 <script src="image-sources.js?v=20261026-cleanup"></script>
 <script src="data.js?v=20261102-medstore-start"></script>
-<script src="app.js?v=20261118-perf-loops"></script>
+<script src="app.js?v=20261230-cinema"></script>
 </body>
 </html>
