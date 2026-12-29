@@ -1,0 +1,128 @@
+/* The portfolio faces are served locally on the partnership route. */
+@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url('/assets/fonts/inter-tight.woff2') format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-display:swap;src:url('/assets/fonts/instrument-italic.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-display:swap;src:url('/assets/fonts/jetbrains-mono.woff2') format('woff2')}
+body{--margin:max(6vw,(100vw - 1560px)/2);--grey:color-mix(in srgb,var(--fg) 74%,var(--bg));font-size:clamp(16px,1.23vw,21px);line-height:1.55}
+html{scroll-padding-top:22px}
+.mast,main,footer{margin-inline:var(--margin)}
+.mast,.mast nav,.links,.two-routes,.portrait figcaption,.after,summary,.reading a{display:flex;align-items:center}
+.mast,.two-routes,.portrait figcaption,summary{justify-content:space-between}
+.mast{min-height:clamp(78px,6.5vw,110px);border-bottom:1px solid var(--line);font-size:15px;font-weight:500}
+.mast nav,.after{gap:clamp(24px,3vw,55px)}
+.mast nav a,.mast .wordmark,.two-routes a,.after a,footer :is(a,button){padding-block:12px}
+.mast .wordmark{font-size:clamp(12px,.94vw,17px);letter-spacing:.14em}
+.mast .wordmark img{width:36px;height:36px}
+.mast .pill,.links .pill{font-size:clamp(14px,1.08vw,18px);font-weight:560;line-height:1.25;padding:1.12em 1.36em;justify-content:center}
+.mast .pill{padding:.87em 1.27em}
+.mast .pill span,.two-routes span,.reading a>span:last-child,.after span,em{color:var(--accent)}
+.mast a:not(.pill):hover,.two-routes a:hover,.after a:hover,.talk a:not(.pill):hover,.trail a:hover,footer a:hover,.reading a:hover{color:var(--accent)}
+.trail{margin:clamp(32px,3.3vw,62px) 0 0;font-size:clamp(10px,.76vw,13px);letter-spacing:.115em;color:var(--grey)}
+.trail span,.trail a{padding-inline:8px}
+.trail a:first-child{padding-left:0}
+.intro{display:grid;grid-template-columns:58% 36%;justify-content:space-between;align-items:center;margin:clamp(28px,2.65vw,50px) 0 clamp(42px,4.6vw,88px)}
+h1{font-size:clamp(72px,8vw,148px);line-height:.96;letter-spacing:-.058em;margin-left:-.045em;text-wrap:balance}
+h1 em{font-size:1.21em;letter-spacing:-.028em}
+.intro .invitation{margin-top:clamp(24px,2vw,38px);font-size:clamp(25px,2.24vw,39px);letter-spacing:-.043em;font-weight:500;line-height:1.18}
+.deck{max-width:52ch;margin-top:16px}
+p,li{color:var(--grey);text-wrap:pretty}
+p.invitation,.wordmark,.split p a,.talk a{color:var(--fg)}
+.links{gap:12px;margin-top:clamp(24px,2.3vw,46px);flex-wrap:wrap}
+.links .pill-primary,.links .pill-primary:hover{color:var(--ink)}
+.portrait{margin:0;position:relative}
+.portrait img{width:100%;height:auto;aspect-ratio:4/4.7;object-fit:cover;object-position:center 34%;border-radius:6px}
+.portrait figcaption{margin-top:16px;color:var(--grey)}
+.portrait figcaption span{color:var(--accent)}
+.two-routes{padding:16px 0;gap:20px;border-top:1px solid var(--line);font-size:clamp(16px,1.35vw,24px);letter-spacing:-.017em}
+.two-routes span{margin-left:.4em}
+.chapter{border-top:1px solid var(--line);padding-block:clamp(64px,7.6vw,136px)}
+.split{display:grid;grid-template-columns:41% 50%;justify-content:space-between;align-items:start}
+h2{text-wrap:balance;font-size:clamp(48px,5.4vw,98px);line-height:1.02;letter-spacing:-.058em}
+h2 em{font-size:1.1em}
+h3{letter-spacing:-.031em;font-size:clamp(23px,2vw,34px);line-height:1.15}
+.steps p{margin:10px 0 32px}
+.steps .text-link{font-size:1em}
+.split>div>h2+p{margin-top:24px;max-width:34ch}
+.split>p{max-width:54ch;align-self:center}
+.split>p a,.talk p a{text-decoration:underline;text-underline-offset:4px}
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.65vw,36px);margin-top:clamp(36px,4vw,76px)}
+.film{display:block;position:relative;overflow:hidden;border-radius:5px}
+.film img{aspect-ratio:2/3;width:100%;height:auto;object-fit:cover;transition:transform .45s var(--ease)}
+.film>span{position:absolute;right:12px;bottom:12px;background:#090a08ec;color:#fff;font-size:14px;border:1px solid #fff4;border-radius:30px;padding:9px 16px}
+.film:hover>span{background:var(--lime);color:var(--ink)}
+.film:hover img{transform:scale(1.035)}
+.posters .mono{margin:22px 0 10px;font-size:11px;letter-spacing:.05em}
+.posters h3{font-size:clamp(20px,1.85vw,32px)}
+.posters p:last-child{font-size:clamp(15px,1.06vw,18px);margin-top:12px}
+.after{margin-top:25px;flex-wrap:wrap;font-size:.92em}
+details,.reading a{border-top:1px solid var(--line)}
+details:last-child,.reading a:last-child{border-bottom:1px solid var(--line)}
+summary,.reading a{padding:1em 0;gap:20px;cursor:pointer;line-height:1.32;font-size:clamp(19px,1.65vw,28px);letter-spacing:-.023em;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--accent);font-size:1.26em}
+details[open] summary::after{content:'−'}
+details p{padding:0 1.8em 1.36em 0}
+.reading a>span:last-child{margin-left:auto}
+.talk p{max-width:60ch;margin-top:22px}
+.talk .fine{max-width:90ch;font-size:clamp(14px,1.02vw,17px)}
+.talk .fine+.fine{margin-top:6px}
+footer{padding:22px 0;border-top:1px solid var(--line);font-size:14px;color:var(--grey);align-items:center}
+footer label{cursor:pointer}
+.essay{max-width:740px;margin:clamp(40px,5vw,88px) auto clamp(56px,7vw,120px);font-size:clamp(18px,1.4vw,22px);line-height:1.72}
+.essay h1{font-size:clamp(44px,5.2vw,88px);line-height:1.03;margin:22px 0 34px}
+.essay h2{font-size:clamp(29px,2.6vw,46px);line-height:1.12;margin-top:1.6em;letter-spacing:-.04em}
+.essay p,.essay li{margin-block:1em}
+.essay ul{padding-left:1.2em}
+.essay .pill{margin-top:20px;font-size:16px}
+.essay .mono,.essay li::marker{color:var(--accent)}
+@media (max-width:1000px){
+  .intro{grid-template-columns:58% 37%}
+  .links .pill{padding-inline:1.05em}
+  .mast nav{gap:20px}
+  .posters{grid-template-columns:repeat(2,1fr);row-gap:40px}
+}
+@media (max-width:840px){
+  .mast nav{display:none}
+  .split{grid-template-columns:1fr;gap:32px}
+  .split>div>h2+p,.deck{max-width:56ch}
+  .two-routes{display:grid;gap:0}
+  .two-routes a{display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.4}
+  .two-routes a+a{border-top:1px solid var(--line)}
+  .two-routes{padding-block:4px}
+}
+@media (max-width:760px){
+  body{--margin:5.3vw}
+  .mast{min-height:68px}
+  .mast .wordmark{font-size:11px;letter-spacing:.09em;gap:8px}
+  .mast .wordmark img{width:30px;height:30px}
+  .mast .pill{font-size:13px;min-height:42px}
+  .trail{letter-spacing:.045em;margin-top:26px}
+  .intro{grid-template-columns:1fr 31%;gap:0 10px;margin:30px 0 45px}
+  .intro>div{display:contents}
+  h1{font-size:clamp(34px,10.75vw,82px);line-height:1.01}
+  .intro h1 br{display:none}
+  .intro h1 em{white-space:nowrap;display:block}
+  .portrait{grid-column:2;grid-row:1}
+  .portrait img{aspect-ratio:3/4}
+  .portrait figcaption{display:none}
+  .intro :is(.invitation,.deck,.links){grid-column:1/-1}
+  .intro .invitation{font-size:clamp(22px,6vw,32px);margin-top:26px}
+  .deck{margin-top:13px}
+  .links{gap:10px}
+  .links .pill{min-height:49px}
+  .chapter{padding-block:52px}
+  h2{font-size:clamp(40px,10vw,64px)}
+  .posters{gap:28px 15px}
+  .posters h3{font-size:21px}
+  .posters .mono{font-size:10px;letter-spacing:0;margin:14px 0 6px}
+  .posters p:last-child{font-size:14px}
+  .film>span{font-size:12px;padding:7px 11px;bottom:6px;right:6px}
+  .after,footer{gap:0 18px}
+  footer :is(a,label,button){padding-block:12px}
+}
+@media (max-width:490px){
+  .links .pill{width:100%}
+}
+@media (max-width:350px){
+  .mast .pill{padding-inline:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

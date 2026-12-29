@@ -835,3 +835,8 @@ html.motion[data-theme=light] .hud{color:var(--fg);background:rgba(239,242,228,.
 }
 @media(prefers-reduced-motion:reduce){.signature-flight{display:none}}
 .motion-reduced .signature-flight{display:none}
+
+/* Separate production partnerships from studio bookings at the portfolio close. */
+.contact-paths{display:flex;flex-wrap:wrap;gap:6px 32px;padding-block:12px 22px}
+.contact-paths a{padding-block:8px;font-size:clamp(15px,1.15vw,20px);line-height:1.35;font-weight:500}
+.contact-paths a:hover{text-decoration:underline;text-underline-offset:5px}
