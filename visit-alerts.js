@@ -1,10 +1,11 @@
 (() => {
   const endpoint='https://rl-visit-alerts.achuvijayan.workers.dev/visit';
   const opt='rl-visit-alerts-opt-out';
+  const queryOptOut=new URLSearchParams(location.search).get('counts')==='off';
   const tab='rl-visit-alerts-tab-v1';
   let firstInTab=false;
   function disabled() {
-    if(navigator.globalPrivacyControl===true || ['1','yes'].includes(String(navigator.doNotTrack || window.doNotTrack).toLowerCase())) return true;
+    if(queryOptOut || navigator.globalPrivacyControl===true || ['1','yes'].includes(String(navigator.doNotTrack || window.doNotTrack).toLowerCase())) return true;
     try{return localStorage.getItem(opt)==='1';}catch{return true;}
   }
   function setup() {
@@ -18,8 +19,8 @@
     para.textContent='This site counts page views and first visits per tab. Cloudflare estimates country and city from the connection. A private Telegram alert can include the page, visit time, approximate location and broad browser or device categories. The reporting system does not retain IP addresses or full browser identifiers, and does not identify you. Browser privacy signals are respected.';
     el.append(para);
     const label=document.createElement('label'), checkbox=document.createElement('input');
-    checkbox.type='checkbox';checkbox.checked=disabled();
-    if(navigator.globalPrivacyControl===true || ['1','yes'].includes(String(navigator.doNotTrack || window.doNotTrack).toLowerCase())) checkbox.disabled=true;
+    checkbox.type='checkbox';checkbox.dataset.privacy='';checkbox.checked=disabled();
+    if(queryOptOut || navigator.globalPrivacyControl===true || ['1','yes'].includes(String(navigator.doNotTrack || window.doNotTrack).toLowerCase())) checkbox.disabled=true;
     label.append(checkbox,' Disable traffic reporting on this browser');
     el.append(label);
     checkbox.addEventListener('change',()=>{try{if(checkbox.checked)localStorage.setItem(opt,'1');else localStorage.removeItem(opt);}catch{}});
