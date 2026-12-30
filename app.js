@@ -217,6 +217,16 @@
   // Keep a company association separate from personal credits and role filters.
   const filmByline = film => film.roles.join(' · ') || film.production || '';
 
+  // "Upcoming · 2027" replaces the bare year, so an unreleased film never reads as a finished one.
+  const isUpcoming = f => /^upcoming\b/i.test(f.badge || '');
+  const yearLabel = f => isUpcoming(f) ? f.badge : f.year;
+
+  // Official trailer and viewing page. The trailer opens in the site's player and still works as a plain link.
+  const watchLinks = f => [
+    f.trailer && `<a class="text-link" href="https://www.youtube.com/watch?v=${esc(f.trailer)}" data-trailer="${esc(f.trailer)}" data-title="${esc(`${f.title}, official ${(f.trailerLabel || 'Trailer').toLowerCase()}`)}">${esc(f.trailerLabel || 'Trailer')} <span aria-hidden="true">▷</span></a>`,
+    f.watch && `<a class="text-link" href="${esc(f.watch.url)}" target="_blank" rel="noopener">Watch on ${esc(f.watch.name)} <span aria-hidden="true">↗</span></a>`
+  ].filter(Boolean).join('');
+
   // Titles without artwork (shorts, music videos) get a clapperboard slate in place of a poster.
   const slate = (f, cls = '') => `<span class="slate ${cls}" role="img" aria-label="${esc(f.title)}, ${esc(f.badge || 'film')}, ${esc(f.year)}">
       <span class="slate-bar" aria-hidden="true"></span>
@@ -244,7 +254,8 @@
   const viewport = $('#reel-viewport');
   if (track) track.innerHTML = chrono.map((f, i) => {
     const [w, h] = posterSize(f.poster);
-    return `<button class="reel-clip" type="button" data-film="${f.id}" data-index="${i}" data-cursor="Open" aria-label="${esc(f.title)}, ${esc(f.year)}">
+    return `<button class="reel-clip" type="button" data-film="${f.id}" data-index="${i}" data-cursor="Open">
+      <span class="sr-only">${esc(f.title)}, ${esc(yearLabel(f))}</span>
       <span class="reel-clip-head mono" aria-hidden="true"><span>${esc(f.year)}</span><span>${pad(i + 1)}</span></span>
       ${f.poster ? `<img class="reel-media" ${imageAttrs(f.poster, '(max-width: 760px) 280px, 320px')} alt="" width="${w}" height="${h}" loading="lazy" decoding="async">` : slate(f, 'reel-media')}
     </button>`;
@@ -271,7 +282,7 @@
     if ($('#reel-prev')) $('#reel-prev').disabled = i === 0;
     if ($('#reel-next')) $('#reel-next').disabled = i === chrono.length - 1;
     title.textContent = f.title;
-    meta.textContent = [filmByline(f), f.language].filter(Boolean).join(' — ');
+    meta.textContent = [isUpcoming(f) && f.badge, filmByline(f), f.language].filter(Boolean).join(' — ');
     desc.textContent = f.description || '';
     if (motion) gsap.fromTo([title, meta, desc], {y: 6, autoAlpha: .65}, {y: 0, autoAlpha: 1, duration: .32, ease: MOTION.ease, stagger: .025, overwrite: true});
   }
@@ -315,7 +326,7 @@
   const browser = $('.archive-browser');
   if (list) list.innerHTML = films.map(f => `<button class="archive-row" type="button" data-film="${f.id}" data-roles="${esc(f.roles.join(' '))}" aria-pressed="false">
       <span class="year mono">${esc(f.year)}</span>
-      <span class="title-wrap"><span class="title">${esc(f.title)}</span>${f.languageVersions ? `<span class="title-variants">${esc(f.languageVersions)}</span>` : ''}</span>
+      <span class="title-wrap"><span class="title">${esc(f.title)}</span>${isUpcoming(f) ? `<span class="title-variants">${esc(f.badge)}</span>` : ''}${f.languageVersions ? `<span class="title-variants">${esc(f.languageVersions)}</span>` : ''}</span>
       <span class="roles mono">${esc(filmByline(f))}</span>
       <span class="arrow" aria-hidden="true">↗</span>
     </button>`).join('');
@@ -330,11 +341,12 @@
     const [w, h] = posterSize(f.poster);
     art.innerHTML = f.poster ? `<img ${imageAttrs(f.poster, '(max-width: 760px) 92vw, 32vw')} alt="${esc(f.title)} poster" width="${w}" height="${h}" loading="lazy" decoding="async">` : slate(f);
     const media = art.firstElementChild;
-    $('.archive-preview-meta', preview).textContent = `${f.year} / ${filmByline(f)}`;
+    $('.archive-preview-meta', preview).textContent = `${yearLabel(f)} / ${filmByline(f)}`;
     $('h3', preview).textContent = f.title;
     $('.archive-preview-note', preview).textContent = f.versionEditing || '';
     $('.archive-preview-languages', preview).textContent = f.languageVersions || '';
     $('.archive-preview-description', preview).textContent = f.description || '';
+    $('.film-watch', preview).innerHTML = watchLinks(f);
     rows.forEach(r => r.setAttribute('aria-pressed', String(r.dataset.film === id)));
     if (animate && motion) {
       gsap.fromTo(media, {autoAlpha: 0, scale: 1.025}, {autoAlpha: 1, scale: 1, duration: MOTION.overlay, ease: MOTION.ease, overwrite: true});
@@ -404,11 +416,11 @@
     const v = parseVideo(c.video);
     const poster = c.poster || v?.thumb || '';
     const title = c.title || 'Title to come';
-    const tag = `<span class="spot-tag mono">${pad(localIndex + 1)} / ${pad(collection.length)}</span>`;
+    const tag = `<span class="spot-tag mono" aria-hidden="true">${pad(localIndex + 1)} / ${pad(collection.length)}</span>`;
     const fallback = !c.poster && v?.fallback ? ` data-fallback="${v.fallback}"` : '';
     const art = poster ? `<img class="spot-poster" src="${esc(poster)}" alt="" loading="lazy" decoding="async"${fallback}>` : '<span class="spot-placeholder" aria-hidden="true"></span>';
     const face = v
-      ? `<button class="spot-play" type="button" data-spot="${i}" data-cursor="Sound" aria-label="Watch ${esc(title)} with sound">${art}${tag}<span class="spot-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg></span></button>`
+      ? `<button class="spot-play" type="button" data-spot="${i}" data-cursor="Sound"><span class="sr-only">Watch ${esc(title)} with sound</span>${art}${tag}<span class="spot-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg></span></button>`
       : `<div class="spot-play is-empty">${art}${tag}<span class="spot-empty mono">Video link to come</span></div>`;
     return `<article class="spot" data-index="${i}">
       <div class="spot-player">${face}</div>
@@ -659,10 +671,9 @@
 
   // Full film with sound: own files in a <video>, YouTube films in a privacy-enhanced embed.
   const vbox = $('#vbox');
-  const vboxVideo = vbox && $('video', vbox), vboxFrame = vbox && $('iframe', vbox);
+  const vboxVideo = vbox && $('video', vbox), vboxFrame = vbox && $('iframe', vbox), vboxLink = vbox && $('.vbox-link', vbox);
   let vboxOpener = null;
-  function openFilm(id, from) {
-    const f = aiFilms.find(x => x.id === id);
+  function openFilm(f, from) {
     if (!f || !vbox) return;
     vboxOpener = from || null;
     stopSpot();
@@ -672,7 +683,11 @@
     vbox.classList.toggle('is-vertical', f.format === '9:16');
     vboxFrame.title = f.title;
     vboxVideo.setAttribute('aria-label', f.title);
-    if (f.youtube) vboxFrame.src = `https://www.youtube-nocookie.com/embed/${f.youtube}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    vboxLink.hidden = !f.youtube;
+    if (f.youtube) {
+      vboxLink.href = `https://www.youtube.com/watch?v=${f.youtube}`;
+      vboxFrame.src = `https://www.youtube-nocookie.com/embed/${f.youtube}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    }
     else Object.assign(vboxVideo, {src: f.full, poster: f.poster});
     vbox.showModal();
     vbox.classList.remove('is-closing');
@@ -703,13 +718,17 @@
       vboxVideo.removeAttribute('src');
       vboxVideo.load();
       vboxFrame.removeAttribute('src');
-      lock(false);
+      lock(Boolean(dialog?.open)); // A trailer can open over a film's details.
       vboxOpener?.focus({preventScroll: true});
     });
   }
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-ai]');
-    if (t) openFilm(t.dataset.ai, t);
+    if (t) return openFilm(aiFilms.find(x => x.id === t.dataset.ai), t);
+    const trailer = e.target.closest('a[data-trailer]');
+    if (!trailer || !vbox || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openFilm({youtube: trailer.dataset.trailer, title: trailer.dataset.title}, trailer);
   });
 
   /* ---------- Detail dialog ---------- */
@@ -728,10 +747,11 @@
     const art = img ? `<div class="detail-poster"><img ${imageAttrs(img, '(max-width: 900px) 92vw, 600px')} alt="${esc(f.title)}" decoding="async"></div>` : f.roles ? `<div class="detail-poster">${slate(f)}</div>` : '';
     const facts = [
       ['Role', f.roles ? f.roles.join(' / ') : f.role], ['Version editing', f.versionEditing], ['Language versions', f.languageVersions],
-      ['Director', f.director], ['Cast', f.cast], ['Production', f.production || f.client], ['Film awards', f.award]
+      ['Director', f.director], ['Cast', f.cast], ['Production', f.production || f.client],
+      ['VFX studio', f.vfxStudio && f.vfxStudio + ', as credited in the official trailer'], ['Film awards', f.award]
     ].filter(x => x[1]);
     detailContent.innerHTML = `${art}
-      <div class="detail-copy"><span class="mono">${esc(f.year)} / ${esc([f.badge && /short|music/i.test(f.badge) ? f.badge : '', f.language].filter(Boolean).join(' · ') || f.badge)}</span><h2 id="detail-title">${esc(f.title)}</h2><p>${esc(f.description)}</p><dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><button class="text-link project-share" type="button" data-share="${esc(f.id)}">Copy project link ↗</button><span class="share-status sr-only" role="status"></span></div>`;
+      <div class="detail-copy"><span class="mono">${esc(yearLabel(f))} / ${esc([f.badge && /short|music/i.test(f.badge) ? f.badge : '', f.language].filter(Boolean).join(' · ') || f.badge)}</span><h2 id="detail-title">${esc(f.title)}</h2><p>${esc(f.description)}</p>${f.trailer || f.watch ? `<div class="film-watch">${watchLinks(f)}</div>` : ''}<dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><button class="text-link project-share" type="button" data-share="${esc(f.id)}">Copy project link ↗</button><span class="share-status sr-only" role="status"></span></div>`;
     detailContent.classList.toggle('without-poster', !art);
     const pic = $('.detail-poster img', detailContent);
     pic?.addEventListener('error', () => {
@@ -778,7 +798,8 @@
   document.addEventListener('click', e => {
     const share = e.target.closest('[data-share]');
     if (share) {
-      const url = new URL(location.href);
+      // A shared link starts clean. This visitor's campaign tag and privacy choice stay behind.
+      const url = new URL('/', location.href);
       url.searchParams.set('film', share.dataset.share);
       url.hash = 'selected';
       const status = $('.share-status');
@@ -795,7 +816,7 @@
       if (narrow.matches) refresh();
       return;
     }
-    const hit = e.target.closest('[data-film]');
+    const hit = !e.target.closest('a[data-trailer]') && e.target.closest('[data-film]');
     if (hit) { e.preventDefault(); return openDetail(findFilm(hit.dataset.film), hit); }
     const more = e.target.closest('.preview-open');
     if (more) openDetail(findFilm(previewId), more);
@@ -865,7 +886,13 @@
       }
       gsap.delayedCall(1.8, () => mark.classList.remove('is-playing'));
     });
-    import('./vendor/logo-sculpture.js?v=20261104-responsive-metal')
+    // The emblem first shows below the opening, so its renderer waits for the first scroll. A tap on
+    // the trailer must not compete with it.
+    // The vector mark holds its place until then.
+    const starts = ['scroll', 'wheel', 'touchmove'];
+    const load = () => {
+      starts.forEach(type => removeEventListener(type, load));
+      import('./vendor/logo-sculpture.js?v=20261104-responsive-metal')
       .then(({createLogoSculpture}) => createLogoSculpture(mark, gsap.ticker))
       .then(controller => {
         logoSculpture = controller;
@@ -876,6 +903,9 @@
         mark.dataset.renderer = 'fallback';
         console.warn('3D logo unavailable; using the vector fallback.', error);
       });
+    };
+    if (scrollY > 0) load();
+    else starts.forEach(type => addEventListener(type, load, {passive: true}));
     return true;
   }
   const sculptedSignature = motion && mountSignature();

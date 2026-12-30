@@ -72,6 +72,8 @@ h3{letter-spacing:-.031em;font-size:clamp(23px,2vw,34px);line-height:1.15}
 .posters .mono{margin:22px 0 10px;font-size:11px;letter-spacing:.05em}
 .posters h3{font-size:clamp(20px,1.85vw,32px)}
 .posters p:last-child{font-size:clamp(15px,1.06vw,18px);margin-top:12px}
+.posters p a{color:var(--fg);white-space:nowrap;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:.25em}
+.posters p a:hover{color:var(--accent);text-decoration-color:currentColor}
 .after{margin-top:25px;flex-wrap:wrap;font-size:.92em}
 details,.reading a{border-top:1px solid var(--line)}
 details:last-child,.reading a:last-child{border-bottom:1px solid var(--line)}
@@ -86,6 +88,7 @@ details p{padding:0 1.8em 1.36em 0}
 .talk .fine+.fine{margin-top:6px}
 footer{padding:22px 0;border-top:1px solid var(--line);font-size:14px;color:var(--grey);align-items:center}
 footer label{cursor:pointer}
+footer .counted{flex-basis:100%;margin:0;max-width:86ch;font-size:13px;line-height:1.55}
 .essay{max-width:740px;margin:clamp(40px,5vw,88px) auto clamp(56px,7vw,120px);font-size:clamp(18px,1.4vw,22px);line-height:1.72}
 .essay h1{font-size:clamp(44px,5.2vw,88px);line-height:1.03;margin:22px 0 34px}
 .essay h2{font-size:clamp(29px,2.6vw,46px);line-height:1.12;margin-top:1.6em;letter-spacing:-.04em}

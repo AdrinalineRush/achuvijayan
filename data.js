@@ -3,6 +3,8 @@
  * Data sourced from official production archives and certified records.
  */
 
+// `trailer` is the YouTube id of the official upload and `watch` the current official viewing page.
+// Add either only after opening it and checking the title, channel and credits. Regional availability varies.
 const FEATURE_FILMS = [
   {
     id: "house-for-sale",
@@ -20,16 +22,16 @@ const FEATURE_FILMS = [
   {
     id: "boom-bang",
     title: "Boom Bang",
-    year: "2026",
+    year: "2027",
     roles: ["VFX"],
     language: "Malayalam",
-    badge: "Upcoming · Nov 2026",
+    badge: "Upcoming · 2027",
     highlight: false,
     poster: "assets/images/boom_bang.jpg",
     director: "Junaid Muhammed",
     production: "British Cinemas",
     cast: "Siju Wilson, Sidharth Bharathan, Nishanth Sagar",
-    description: "High-voltage action entertainer. Full visual effects pipeline, action enhancement plates, and dynamic digital compositing ahead of its November 2026 theatrical release."
+    description: "High-voltage action entertainer. Full visual effects pipeline, action enhancement plates, and dynamic digital compositing ahead of its 2027 theatrical release."
   },
   {
     id: "aaram",
@@ -42,7 +44,9 @@ const FEATURE_FILMS = [
     poster: "assets/images/aaram.jpg",
     director: "Rajeesh Parameswaran",
     cast: "Saiju Kurup, Siddique, Anju Kurian",
-    description: "Intense coastal investigative crime thriller written by Vishnu Ramachandran. Executed complete visual effects, digital cleanups, and screen compositing."
+    description: "Intense coastal investigative crime thriller written by Vishnu Ramachandran. Executed complete visual effects, digital cleanups, and screen compositing.",
+    trailer: "tfdNl0kmywU",
+    watch: { name: "SonyLIV", url: "https://www.sonyliv.com/movies/aaram-1090557920" }
   },
   {
     id: "gudiya",
@@ -56,7 +60,9 @@ const FEATURE_FILMS = [
     director: "Rahul PS",
     production: "Crearn",
     cast: "Resmi R Nair",
-    description: "Hindi romantic music video written and directed by Rahul PS and filmed in Goa — a young woman, the man who falls for her, and the bond that grows between them. Edited by Achu Vijayan."
+    description: "Hindi romantic music video written and directed by Rahul PS and filmed in Goa — a young woman, the man who falls for her, and the bond that grows between them. Edited by Achu Vijayan.",
+    trailer: "NcA4ItWkiIA",
+    trailerLabel: "Music video"
   },
   {
     id: "thuninthavan",
@@ -70,7 +76,8 @@ const FEATURE_FILMS = [
     director: "Sugeesh Dhekshinakashi & Harinarayanan K.M.",
     production: "Dhekshina Kashi Productions",
     cast: "Indrans, Jaffer Idukki, Sudheesh, Johny Antony, Dayyana Hameed",
-    description: "Atmospheric mystery drama directed by Sugeesh Dhekshinakashi and Harinarayanan KM, inspired by real events. Full editorial assembly and rhythm design crafted by Achu Vijayan."
+    description: "Atmospheric mystery drama directed by Sugeesh Dhekshinakashi and Harinarayanan KM, inspired by real events. Full editorial assembly and rhythm design crafted by Achu Vijayan.",
+    trailer: "F5d07zGgZmw"
   },
   {
     id: "aattam",
@@ -91,7 +98,7 @@ const FEATURE_FILMS = [
     id: "charles-enterprises",
     title: "Charles Enterprises",
     year: "2023",
-    roles: ["Editor", "Co-Producer", "VFX"],
+    roles: ["Editor", "Producer", "VFX"],
     language: "Malayalam / Tamil",
     languageVersions: "Malayalam — Charles Enterprises · Tamil — Charles Enterprises (Tamil)",
     badge: "Theatrical & Prime Video",
@@ -100,7 +107,10 @@ const FEATURE_FILMS = [
     director: "Subhash Lalitha Subrahmanian",
     production: "Joy Movie Productions",
     cast: "Urvashi, Balu Varghese, Guru Somasundaram, Kalabhavan Shajohn",
-    description: "Critically celebrated satirical comedy-drama centered on an idol of Lord Ganesha. Comprehensive editorial rhythm design, post-production co-production management, and VFX compositing."
+    description: "Critically celebrated satirical comedy-drama centered on an idol of Lord Ganesha. I edited the film, produced it with Dr Ajith Joy and worked on its visual effects.",
+    vfxStudio: "Iris Studio",
+    trailer: "jUuA3Ytn0LU",
+    watch: { name: "Prime Video", url: "https://www.primevideo.com/detail/0HPZTWWJRF36ZL3XJQ9DW011IO" }
   },
   {
     id: "vichithram",
@@ -114,7 +124,10 @@ const FEATURE_FILMS = [
     director: "Achu Vijayan",
     production: "Joy Movie Productions",
     cast: "Shine Tom Chacko, Kani Kusruti, Balu Varghese, Lal",
-    description: "Achu Vijayan's directorial debut — a critically acclaimed mystery horror thriller celebrated for singular pacing, moody obsidian color grade, intricate ensemble choreography, and VFX."
+    description: "Achu Vijayan's directorial debut — a critically acclaimed mystery horror thriller celebrated for singular pacing, moody obsidian color grade, intricate ensemble choreography, and VFX.",
+    vfxStudio: "Iris Pixel",
+    trailer: "Ru5KXsxRIRk",
+    watch: { name: "Prime Video", url: "https://www.primevideo.com/detail/0ILE4HVE72S6IE90SP7DZH8FNG" }
   },
   {
     id: "mukundan-unni",
@@ -128,7 +141,9 @@ const FEATURE_FILMS = [
     director: "Abhinav Sunder Nayak",
     production: "Joy Movie Productions",
     cast: "Vineeth Sreenivasan, Suraj Venjaramoodu",
-    description: "Blockbuster dark comedy crime satire co-produced under Joy Movie Productions. Achieved widespread critical acclaim and instant cult status across India."
+    description: "Blockbuster dark comedy crime satire co-produced under Joy Movie Productions. Achieved widespread critical acclaim and instant cult status across India.",
+    trailer: "4tzzEsI_qUA",
+    watch: { name: "JioHotstar", url: "https://www.hotstar.com/in/movies/mukundan-unni-associates/1260128229" }
   },
   {
     id: "flip-side",
@@ -142,7 +157,8 @@ const FEATURE_FILMS = [
     director: "Saju Kumar",
     production: "Dream 2 Destiny Arts",
     cast: "Nandha Menon, Manjusha Nair, Priyaroopan",
-    description: "English short film directed by Saju Kumar. A ten-year-old girl who always looks at the flip side of things finds her world turned upside down by a documentary about her favourite monument. Edited by Achu Vijayan."
+    description: "English short film directed by Saju Kumar. A ten-year-old girl who always looks at the flip side of things finds her world turned upside down by a documentary about her favourite monument. Edited by Achu Vijayan.",
+    watch: { name: "YouTube", url: "https://www.youtube.com/watch?v=Tmadd5PlBq4" }
   },
   {
     id: "narai",
@@ -171,7 +187,9 @@ const FEATURE_FILMS = [
     poster: "assets/images/oru_adaar_love.jpg",
     director: "Omar Lulu",
     cast: "Roshan Abdul Rahoof, Priya Prakash Varrier, Noorin Shereef",
-    description: "High-profile romantic comedy that drove one of Indian cinema's biggest global viral sensations. Edited the feature cut with dynamic musical pacing, executed visual effects, and edited the translated versions across five languages."
+    description: "High-profile romantic comedy that drove one of Indian cinema's biggest global viral sensations. Edited the feature cut with dynamic musical pacing, executed visual effects, and edited the translated versions across five languages.",
+    trailer: "pC2yUlN2kMU",
+    trailerLabel: "Teaser"
   },
   {
     id: "simba",
@@ -184,7 +202,8 @@ const FEATURE_FILMS = [
     poster: "assets/images/simba.jpg",
     director: "Arvind Sridhar",
     cast: "Bharath, Premgi Amaren, Swathi Deekshith, Ramana",
-    description: "Inventive Tamil black comedy fantasy featuring a surreal humanized canine perspective. Editorial assembly, tempo styling, and specialized VFX."
+    description: "Inventive Tamil black comedy fantasy featuring a surreal humanized canine perspective. Editorial assembly, tempo styling, and specialized VFX.",
+    trailer: "5MldVWYebik"
   },
   {
     id: "maanasi",
@@ -198,7 +217,8 @@ const FEATURE_FILMS = [
     director: "Navaz Suleiman",
     production: "Movie Masons & MJ Films",
     cast: "Naresh Madeswaran, Harissa Beegum, Kidu Aashique",
-    description: "Tamil rural drama directed by Navaz Suleiman — the story of a man and his goat. Cinematography by Kannan Patteri; edited by Achu Vijayan."
+    description: "Tamil rural drama directed by Navaz Suleiman — the story of a man and his goat. Cinematography by Kannan Patteri; edited by Achu Vijayan.",
+    trailer: "SfNHmI3GAEg"
   },
   {
     id: "kidu",
@@ -212,7 +232,8 @@ const FEATURE_FILMS = [
     director: "Majeed Abu",
     production: "Pee Kay Productions",
     cast: "Ramzan Muhammed, Minon John, Leona Lishoy, Sudhi Koppa",
-    description: "Energetic Malayalam youth and school life drama directed by Majeed Abu. Comprehensive narrative editing and pacing by Achu Vijayan."
+    description: "Energetic Malayalam youth and school life drama directed by Majeed Abu. Comprehensive narrative editing and pacing by Achu Vijayan.",
+    trailer: "RCaU6UZ4W3M"
   },
   {
     id: "white",
@@ -225,7 +246,8 @@ const FEATURE_FILMS = [
     poster: "assets/images/white.jpg",
     director: "Uday Ananthan",
     cast: "Mammootty, Huma Qureshi",
-    description: "Romantic drama set across London and Kerala starring megastar Mammootty and Huma Qureshi. Edited with sophisticated, high-contrast emotional rhythm."
+    description: "Romantic drama set across London and Kerala starring megastar Mammootty and Huma Qureshi. Edited with sophisticated, high-contrast emotional rhythm.",
+    trailer: "Xns7U46liLY"
   },
   {
     id: "32aam-adhyayam",
@@ -238,7 +260,8 @@ const FEATURE_FILMS = [
     poster: "assets/images/32aam_adhyayam.jpg",
     director: "Arjun Prabhakaran & Gokul Ramakrishnan",
     cast: "Govind Padmasoorya, Lal, Miya George",
-    description: "Taut psychological mystery thriller structured around biblical and narrative puzzles."
+    description: "Taut psychological mystery thriller structured around biblical and narrative puzzles.",
+    trailer: "1rjQZghCDyo"
   },
   {
     id: "namaste-bali",
@@ -293,7 +316,8 @@ const FEATURE_FILMS = [
     poster: "assets/images/second_show.jpg",
     director: "Srinath Rajendran",
     cast: "Dulquer Salmaan, Sunny Wayne, Gauthami Nair",
-    description: "Dulquer Salmaan's landmark debut feature — an iconic Malayalam neo-noir crime classic. Achu handled foundational on-set spot editorial cutting that marked the start of his film industry journey."
+    description: "Dulquer Salmaan's landmark debut feature — an iconic Malayalam neo-noir crime classic. Achu handled foundational on-set spot editorial cutting that marked the start of his film industry journey.",
+    trailer: "sa2FFbIdzhM"
   }
 ];
 

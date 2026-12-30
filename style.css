@@ -138,7 +138,7 @@ h2 em{letter-spacing:-.025em}
 }
 .portfolio{--hero-edge:max(5.6vw,var(--gutter))}
 .hero{
-  position:relative;isolation:isolate;display:grid;align-items:center;overflow:hidden;
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;overflow:hidden;
   min-height:100svh;padding:calc(var(--header) + 3rem) var(--hero-edge) 6rem;
 }
 .hero-still{position:absolute;z-index:-1;inset:var(--header) 0 0 21%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,black 20%)}
@@ -201,6 +201,8 @@ h2 em{letter-spacing:-.025em}
   .hero-time,.hero-controls::before,.hero-expand span{display:none}
   .hero-expand{width:44px;justify-content:center;color:#fff;border:1px solid #ffffff52;border-radius:50%;background:#0b0b0a8c}
 }
+/* The next section is one swipe away on a phone. Keep the film and the partnership route on one line. */
+@media(max-width:480px){.hero-explore{display:none!important}}
 @media(max-width:370px){
   .hero-actions{gap:14px}
   .hero-actions .pill{padding:11px 13px;font-size:12px}
@@ -583,6 +585,20 @@ footer{display:flex;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;p
 .archive-row .year,.archive-row .roles{opacity:.82}
 .screen-info>.mono,.screen-info .screen-role,.spot-meta,.spot-role,.spot-note{font-size:12px;letter-spacing:.07em}
 .project-share{margin-top:28px;align-self:flex-start}
+/* Trailers and viewing pages, wherever a credited film appears. */
+.film-watch,.selected-card .selected-watch{display:flex;flex-wrap:wrap;gap:0 26px}
+.film-watch:empty{display:none}
+:is(.film-watch,.selected-watch) .text-link{align-items:center;padding:14px 0 7px;border-color:color-mix(in srgb,currentColor 38%,transparent);color:var(--fg)}
+:is(.film-watch,.selected-watch) .text-link:hover{border-color:currentColor}
+:is(.film-watch,.selected-watch) .text-link>span:last-child{color:var(--accent)}
+.detail-copy .film-watch{margin-top:14px}
+.detail-copy .film-watch .text-link{color:#ece8df}
+.detail-copy .film-watch .text-link>span:last-child{color:var(--lime)}
+.archive-preview .film-watch{margin:-4px 0 14px}
+.selected-card .selected-watch{position:relative;z-index:2;width:fit-content}
+.vbox-link{position:fixed;z-index:2;top:16px;left:16px;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid #ffffff38;border-radius:999px;background:rgba(25,31,22,.85);color:#ece8df;font-size:14px;font-weight:500}
+.vbox-link:hover{background:var(--paper);color:var(--ink)}
+.vbox-link[hidden]{display:none}
 .share-status:not(.sr-only){overflow-wrap:anywhere;margin-top:14px;font-size:13px}
 .motion-toggle{font-size:12px;text-decoration:underline;text-underline-offset:5px;min-height:44px}
 .motion-toggle:disabled{opacity:.7;cursor:default}
